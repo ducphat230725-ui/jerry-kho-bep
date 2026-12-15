@@ -1,5 +1,5 @@
 // Vỏ app Jerry Kho bếp: luôn lấy bản mới khi có mạng, mất mạng thì mở bản đã lưu.
-const C='jerry-khobep-v5';
+const C='jerry-khobep-v13';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','config.js','manifest.json','icon-192.png'])))});
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==C).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==location.origin)return;
